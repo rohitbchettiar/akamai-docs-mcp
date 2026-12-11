@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "akamai-docs": {
+      "command": "./run_server.sh"
+    }
+  }
+}

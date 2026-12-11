@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+.session/
+data/
+docs-private/
+.env
+.edgerc
+logs/
+.claude/settings.local.json
+.DS_Store
+*.bak
