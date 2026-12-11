@@ -1,3 +1,5 @@
+Unofficial personal project, not affiliated with or endorsed by Akamai. Does not include or redistribute Akamai documentation. You need your own Akamai access.
+
 # akamai-docs-mcp
 
 Local, read-only MCP server that searches a local index of Akamai TechDocs
