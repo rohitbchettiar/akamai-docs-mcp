@@ -1,5 +1,3 @@
-Unofficial personal project, not affiliated with or endorsed by Akamai. Does not include or redistribute Akamai documentation. You need your own Akamai access.
-
 # akamai-docs-mcp
 
 Local, read-only MCP server that searches a local index of Akamai TechDocs
@@ -16,6 +14,10 @@ uv run python sync.py      # builds data/docs.db (re-run anytime; only changed p
 
 Then run `claude` in this folder; `.mcp.json` registers the server. For Claude
 Desktop, add the same command to its MCP config.
+
+## REST API reference
+
+`uv run python import_swagger.py <swagger.json>` adds a Centra Swagger/OpenAPI file (v3.0/v4.0) to the index, searchable with `search_api`. Full instructions and the manual update routine: SWAGGER.md.
 
 ## Weekly auto-sync
 

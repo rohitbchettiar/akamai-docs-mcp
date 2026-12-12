@@ -81,6 +81,22 @@ Find out why first: `tail -30 logs/weekly-*.log` or call `index_status` (look fo
 
 Skipped runs never need cleanup: the lock frees itself, and the next run picks up where the data stands.
 
+## REST API reference (Swagger import)
+
+`import_swagger.py` loads a Centra Swagger/OpenAPI file: one searchable page per endpoint
+plus an overview page, served by `search_api` (banner `API v4.0 <mm/dd/yy>`; v3.0 only as
+a ⚠️ fallback). Customer tenant hostnames and example JWTs in the file are stripped.
+
+```
+uv run python import_swagger.py ~/Downloads/swagger.json --dry-run   # parse only
+uv run python import_swagger.py ~/Downloads/swagger.json             # v4.0 (auto-detected)
+uv run python import_swagger.py "~/Downloads/swagger (1).json"       # v3.0
+```
+Re-importing replaces that version's pages. Reconnect the MCP server afterwards (`/mcp`, or
+quit/reopen Claude Desktop). Test: ask "which endpoint lists labels and what parameters does it take?"
+(expect `API v4.0 <date>`, `GET /api/v4.0/labels`), then "in API v3.0, how is pagination done?".
+Full instructions and the manual update routine: SWAGGER.md. Never commit the swagger files (they can contain a customer tenant URL); the importer is not part of the weekly sync.
+
 ## Test 1: terminal check (no Claude)
 
 ```

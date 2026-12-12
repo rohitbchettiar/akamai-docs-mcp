@@ -21,6 +21,16 @@ page URL.
   on the same topic, say so instead of blending them.
 - Cite the page URL for every claim.
 
+## REST API questions (endpoints, parameters, request/response bodies)
+
+- Use `search_api` (then `get_page` on a result url), not `search_docs`. It searches
+  the Swagger/OpenAPI reference: API v4.0 first, API v3.0 only if nothing matches.
+- Banner is the tool's `version_banner`, e.g. `API v4.0 12/11/26`; an older API
+  version carries the ⚠️ exactly as given. v3.0 and v4.0 differ (e.g. pagination
+  uses offset/limit in v3.0 but start_at/max_results in v4.0): never blend them.
+- The API version is not the product version (v50–v54): say which one you mean.
+- Refresh with `uv run python import_swagger.py <swagger file>` (version is auto-detected).
+
 ## Operations
 
 If the index is empty or stale, tell the user to run `./run_all.sh` (all

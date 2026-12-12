@@ -9,3 +9,5 @@ logs/
 .claude/settings.local.json
 .DS_Store
 *.bak
+swagger*.json
+openapi*.json
