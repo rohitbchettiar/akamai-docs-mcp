@@ -120,7 +120,7 @@ def search_docs(query: str, limit: int = 5, version: str | None = None) -> dict:
     if not fq:
         return {"results": [], "version_banner": "Empty query."}
     limit = max(1, min(limit, 20))
-    conn = db.connect()
+    conn = db.connect_readonly()
     projects = _indexed_projects(conn)
     latest = _latest(conn)
 
@@ -165,7 +165,7 @@ def search_api(query: str, limit: int = 5, version: str | None = None) -> dict:
     if not fq:
         return {"results": [], "version_banner": "Empty query."}
     limit = max(1, min(limit, 20))
-    conn = db.connect()
+    conn = db.connect_readonly()
     versions = _api_versions(conn)
     if not versions:
         return {"results": [], "version_banner": "No API reference imported. Run: uv run python import_swagger.py <file>"}
@@ -207,7 +207,7 @@ def search_api(query: str, limit: int = 5, version: str | None = None) -> dict:
 def get_page(url: str, max_chars: int = 20000) -> dict:
     """Return the full markdown of an indexed page (url must come from search_docs).
     The result includes its version; state it in your answer."""
-    conn = db.connect()
+    conn = db.connect_readonly()
     row = conn.execute(
         "SELECT url, title, lastmod, body FROM pages WHERE url = ?", (url,)
     ).fetchone()
@@ -242,7 +242,7 @@ def get_page(url: str, max_chars: int = 20000) -> dict:
 def index_status() -> dict:
     """Pages indexed per version, which version is the latest, imported REST API versions, when each was last
     synced (mm/dd/yy), and any problem with the most recent sync attempt (e.g. expired login)."""
-    conn = db.connect()
+    conn = db.connect_readonly()
     r = conn.execute("SELECT COUNT(*) n, MAX(fetched_at) last FROM pages").fetchone()
     per = {}
     for p in _indexed_projects(conn):

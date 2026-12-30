@@ -9,6 +9,14 @@ SESSION_DIR = ROOT / ".session"
 STATE_FILE = SESSION_DIR / "state.json"
 
 
+def connect_readonly() -> sqlite3.Connection:
+    """Read-only connection for the MCP server: cannot write, create tables or change the journal mode."""
+    conn = sqlite3.connect(f"file:{DB_PATH}?mode=ro", uri=True, timeout=30)
+    conn.row_factory = sqlite3.Row
+    conn.execute("PRAGMA query_only=ON")
+    return conn
+
+
 def connect() -> sqlite3.Connection:
     DB_PATH.parent.mkdir(exist_ok=True)
     conn = sqlite3.connect(DB_PATH, timeout=30)
