@@ -94,4 +94,3 @@ The file itself is only read as data; nothing in it is executed.
 - Updates are manual; the index has no record of what changed between two imports.
 - Only the Swagger content is indexed: no examples beyond what the file contains, and
   nested request/response fields are shown to a depth of 3 (long lists are truncated).
-- Not yet wired into the Slack bot.

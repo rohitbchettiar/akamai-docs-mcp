@@ -1,0 +1,16 @@
+{
+  "enabledMcpjsonServers": [
+    "akamai-docs",
+    "atlassian"
+  ],
+  "permissions": {
+    "deny": [
+      "mcp__atlassian__create*",
+      "mcp__atlassian__update*",
+      "mcp__atlassian__edit*",
+      "mcp__atlassian__delete*",
+      "mcp__atlassian__add*",
+      "mcp__atlassian__transition*"
+    ]
+  }
+}
